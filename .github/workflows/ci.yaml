@@ -1,25 +1,21 @@
 name: "CI"
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
-  workflow_dispatch:
+on: push
 
 jobs:
-  
   configure:
-    runs-on: x86_64-linux
+    runs-on: puzl-ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
-     - uses: actions/checkout@v4
-     - id: set-matrix
-       run: echo "matrix=$(om ci gh-matrix --systems=x86_64-linux,x86_64-darwin,aarch64-darwin | jq -c .)" >> $GITHUB_OUTPUT
-  
+      - uses: actions/checkout@v4
+      - id: set-matrix
+        run: echo "matrix=$(om ci gh-matrix 
+          --systems=x86_64-linux,x86_64-darwin,aarch64-darwin | jq -c .)" >> 
+          $GITHUB_OUTPUT
+
   nix:
-    runs-on: ${{ matrix.system }}
+    runs-on: puzl-ubuntu-latest
     permissions:
       contents: read
     needs: configure
